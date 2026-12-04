@@ -53,7 +53,7 @@ Intent 深链和手机本地 agent 操作，代码级优先，视觉识别只作
 
 **A 档 · root 全功能**（手机主线，能力完整）
 1. **一台已 root 的安卓手机**：Bootloader 已解锁，root 方案为 KernelSU（开机自启靠 KSU 的 `service.d`）。Magisk 理论可改，未实测。
-2. **手机上装 DSH Go**（或任一带 proot Ubuntu rootfs 的终端环境）：隧道 ssh 跑在它的 rootfs 里。
+2. **手机上装 DSH Go**（或任一带 proot Ubuntu rootfs 的终端环境）：隧道 ssh 跑在它的 rootfs 里。rootfs 里要备好三样软件：ssh 客户端、python3、ffmpeg（agent 和截图压缩要用）；要让 agent 输入中文，手机上再装一个 ADBKeyboard（免费小工具，中文输入靠它广播注入）。
 3. **一台有公网 IP 的云服务器**（最低配即可，1 核 1G 足够）：装 OpenSSH server，用作隧道落点和 Agent 的操作台。
 4. **一台能 ssh 到服务器的控制端**：你的电脑，或 Muse 的运行环境。
 

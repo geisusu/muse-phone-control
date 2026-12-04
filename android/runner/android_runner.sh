@@ -7,6 +7,7 @@
 #   text  {"msg"}        -> switch to ADBKeyboard, broadcast ADB_INPUT_TEXT
 #                           (the only reliable way to type CJK text via adb)
 #   ime   {"ime"}        -> ime set <ime>  (use it to restore the user's IME)
+[ -f /data/adb/phone_tunnel/mpc.env ] && . /data/adb/phone_tunnel/mpc.env
 ROOTFS="${PHONE_ROOTFS:-/data/data/YOUR_PROOT_APP/files/runtime/rootfs}"
 DIR="$ROOTFS/root/workspace/agent"
 CMD=$DIR/cmd.json

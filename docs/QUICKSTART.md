@@ -11,20 +11,27 @@
 
 ## 四步装完
 
-**第 1 步 · 填一张配置表**
-把 `.env.example` 复制为 `.env`，只填三项：服务器地址、隧道用户名、
-agent 口令（自己编一个长一点的）。其余照抄示例值。
+**第 1 步 · 生成配置（不用手填）**
+直接跑 `scripts/install.sh config`：它会问你服务器地址、SSH 用户，
+并让你确认手机上 proot 环境的 rootfs 路径——用 DSH Go 的直接回车
+（默认就是 DSH Go 的真实路径 `/data/data/io.github.ccch1mneyyy.dsh_app/files/runtime/rootfs`），
+用别的 proot App 就填它数据目录下的 rootfs 路径。agent 口令与隧道
+密钥都由它自动生成，不用自己编。
 
-**第 2 步 · 服务器端一条命令**
-在服务器上运行 `server/setup-sshd.sh`。它会建好隧道专用账号并写好
-安全配置（禁 shell、只允许反向转发、僵尸会话自动回收）。
-把手机的隧道公钥粘进它提示的位置 — 公钥在手机 DSH Go 里运行
-`cat ~/.ssh/id_ed25519.pub` 就能看到。
+**第 2 步 · 服务器端（安装器代劳）**
+跑 `scripts/install.sh server`：它把第 1 步在控制端生成的隧道公钥
+装到服务器的隧道专用账号上，并写好安全配置（禁 shell、只允许
+反向转发到指定端口、僵尸会话自动回收）。密钥是控制端生成的，
+不要去手机里找另一把钥匙。手动路线见 `server/setup-sshd.sh`
+（给它一个公钥文件参数，它会连公钥一起写好）。
 
-**第 3 步 · 手机端放三个文件**
-把 `android/` 拷到手机后，按 `scripts/install.sh` 的提示把
-service.d 脚本、runner、agent 放到指定目录，重启手机一次。
-重启后隧道和 agent 会自己起来，不用手动开。
+**第 3 步 · 手机端（安装器代劳）**
+USB 或局域网连上手机后跑 `scripts/install.sh phone`：它把
+service.d 开机脚本、隧道 runner、agent、Android 侧执行器
+（android_runner）一并推到手机并写好 rootfs 路径配置（mpc.env），
+然后重启手机一次。重启后隧道、agent、执行器会自己起来，
+不用手动开。前置：rootfs 里要有 ssh 客户端、python3、ffmpeg；
+要输入中文，手机上先装好 ADBKeyboard（免费小工具）。
 
 **第 4 步 · 体检**
 在控制端运行 `scripts/doctor.sh`。全绿会显示三行大白话：

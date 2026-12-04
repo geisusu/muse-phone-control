@@ -83,7 +83,7 @@ the recovery source after an agent restart. New endpoints: `/state`,
 `/task/start|update|need-user|finish|heartbeat`, `/pause|resume|stop`;
 `/seq` checks the pause flag between steps, and the runner checks a
 `PAUSE` flag file before every input (dual-channel stop). A small
-companion app (planned, `android/companion/`) only **reads** `/state`
+companion app (implemented, real-device verified, `android/companion/`) only **reads** `/state`
 over loopback (500ms poll) and calls pause/resume/stop — it holds no
 execution capability, and it does not depend on the tunnel: if the server
 heartbeat stops for 15s the agent pauses itself and the capsule shows

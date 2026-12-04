@@ -77,3 +77,9 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 | NEED_USER | 自动展开底部卡片并震动一次：付款 / 验证码 / 方案选择三型，文案与按钮见 `docs/OVERLAY.md`。付款卡片只有「我来付款」（=暂停并交还手机），**没有任何能确认付款的按钮** |
 | DONE | 绿色「完成 · 结果已回 Muse」，显示 3 秒后隐藏 |
 | 轮询连续 3 次失败 | 灰红「agent 无响应」 |
+
+## 预构建 APK
+
+`release/muse-companion.apk` 是已在真机装机验证过的构建成品
+（圆球 v2），安装器经 `scripts/install_companion.sh` 直接安装它，
+最终用户不需要自己构建。改了源码后请重新构建并替换此文件。

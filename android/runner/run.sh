@@ -1,6 +1,7 @@
 #!/bin/sh
 # Root runner: PPID 1 supervisor. Loops the tunnel inside the proot rootfs.
 # Bare chroot has no env -> must pass env -i with PATH (rc=127 pitfall).
+[ -f /data/adb/phone_tunnel/mpc.env ] && . /data/adb/phone_tunnel/mpc.env
 ROOTFS="${PHONE_ROOTFS:-/data/data/YOUR_PROOT_APP/files/runtime/rootfs}"
 LOG=/data/adb/phone_tunnel/root-tunnel.log
 exec >>"$LOG" 2>&1

@@ -13,7 +13,7 @@ low-latency agent on the phone (HTTP 127.0.0.1:18080, /ping /input /shot).
 ## Prerequisites — two tiers (check the tier first)
 
 ### Tier A · root, full function (default)
-- Rooted Android with KernelSU; KSU service.d runner installed (see install/)
+- Rooted Android with KernelSU; KSU service.d runner installed (see scripts/installer/)
 - DSH Go (or another proot Ubuntu rootfs) on the phone
 - A cloud server with the tunnel account configured (see server/)
 - `.env` filled from `.env.example` (never commit it)
