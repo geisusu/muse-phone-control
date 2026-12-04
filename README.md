@@ -9,7 +9,7 @@ Intent 深链和手机本地 agent 操作，代码级优先，视觉识别只作
 第二终端（能力受限）；Windows 电脑走 Tailscale + SSH 与桌面 agent（模板，未完成真机
 验证）。仓库根目录即 SKILL.md，配一键安装器（体检→配置→部署→自检）。装好后你一句话
 交代任务，Agent 全程操作，只在付款、验证码、方案选择三处停下来问你（默认 Ask 模式）。
-愿景一句：像豆包「小豆」那样，一句话把事办了。手机端已真机实测打通；悬浮伴侣 App 未验证。
+愿景一句：像豆包「小豆」那样，一句话把事办了。手机端已真机实测打通；悬浮胶囊已装机验证（圆球形态，头像随当前 Muse 自动注入）。
 
 > muse-phone-control is a Skill + installer that lets Muse operate your own devices.
 > A rooted Android phone opens a reverse SSH tunnel to your cloud server; Muse acts via
@@ -18,7 +18,7 @@ Intent 深链和手机本地 agent 操作，代码级优先，视觉识别只作
 > Windows support (Tailscale + SSH plus a desktop agent) is templated, not yet verified
 > end-to-end. The repo root is the SKILL.md, with a one-click installer. In default Ask
 > mode the agent stops only for final payment, verification codes, and option selection.
-> The phone flow is tested on a real device.
+> The phone flow and the overlay capsule are tested on a real device.
 
 ## 它是怎么工作的
 
