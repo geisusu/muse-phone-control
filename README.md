@@ -96,6 +96,15 @@ Intent 深链和手机本地 agent 操作，代码级优先，视觉识别只作
 - `docs/` — 快速上手（`docs/QUICKSTART.md`）、架构、安全、排障、Intent 深链优化（`docs/INTENT_OPTIMIZATION.md`）、延迟账本（`docs/LATENCY.md`）
 - `tests/` — 无设备冒烟测试
 
+## 姊妹项目 · 合璧
+
+- [《史记》· 蒸馏通鉴（shiji）](https://github.com/geisusu/shiji) —— 把抖音 / QQ / 微信三端的全量聊天记录蒸馏成「本纪」（你自己）与「列传」（每个人），
+  梗与口头禅的谱系、时间曲线、关系切面、自己都没察觉的盲区，再由 AI 盲测打分给建议，等于一张数字生命卡。
+
+**合璧的逻辑**：muse-phone-control 是手与眼——让 Muse 够得着你的设备、替你动手办事；
+《史记》是脑与记忆——让 Muse 记得住你是谁、你和每个人的故事。一个负责操作，一个负责理解，
+合起来才是完整的个人 agent：能办事，也懂你。
+
 ## License
 MIT
 
