@@ -41,11 +41,19 @@ Intent 深链和手机本地 agent 操作，代码级优先，视觉识别只作
 
 ## 前期需要准备什么
 
-硬性门槛（缺一不可）：
-1. **一台已 root 的安卓手机**：Bootloader 已解锁，root 方案为 KernelSU（本方案的开机自启靠 KSU 的 `service.d`）。Magisk 理论可改，未实测。
+分两档，先看你手里的设备落在哪档（SKILL.md 里有同样的分档，Agent 会先判档）：
+
+**A 档 · root 全功能**（手机主线，能力完整）
+1. **一台已 root 的安卓手机**：Bootloader 已解锁，root 方案为 KernelSU（开机自启靠 KSU 的 `service.d`）。Magisk 理论可改，未实测。
 2. **手机上装 DSH Go**（或任一带 proot Ubuntu rootfs 的终端环境）：隧道 ssh 跑在它的 rootfs 里。
 3. **一台有公网 IP 的云服务器**（最低配即可，1 核 1G 足够）：装 OpenSSH server，用作隧道落点和 Agent 的操作台。
 4. **一台能 ssh 到服务器的控制端**：你的电脑，或 Muse 的运行环境。
+
+**B 档 · 免 root 子集**（没 root 也能用，别被 A 档劝退）
+- 例子就是作者自己的小米平板：无 root，照样当第二终端在用（隧道 + adb 操控、发消息都跑通了，见 `docs/TABLET.md`）。
+- 能用的：adb 命令、已验证的 Intent 深链、UI 树读取/定位、截图确认。
+- 用不了的（要说清，不许冒充 A 档）：没有 root agent 和开机自启，隧道靠插电不休眠等手段保活、断了要人工拉；真锁屏时截屏是黑的；无线调试类通道重启/换网后要重新配对。
+- 一句话：**日常操控 B 档够用，要无人值守的常驻与自愈才需要 A 档。**
 
 软件（控制端/服务器）：`openssh`, `adb (platform-tools)`, `python3`。
 
