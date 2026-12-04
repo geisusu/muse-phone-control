@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Muse 悬浮胶囊</string>
+
+    <!-- MainActivity -->
+    <string name="setup_intro">悬浮胶囊只显示手机本地 agent 的状态，点胶囊可暂停任务。</string>
+    <string name="permission_label">悬浮窗权限</string>
+    <string name="permission_granted">已授权</string>
+    <string name="permission_not_granted">未授权</string>
+    <string name="btn_grant_overlay">去授权悬浮窗</string>
+    <string name="token_label">Agent token</string>
+    <string name="token_hint">粘贴 agent 的 token</string>
+    <string name="btn_save_token">保存 token</string>
+    <string name="token_saved">token 已保存</string>
+    <string name="btn_start_overlay">启动悬浮胶囊</string>
+    <string name="need_overlay_permission">请先授权悬浮窗</string>
+    <string name="overlay_started">悬浮胶囊已启动</string>
+
+    <!-- Capsule states (wording per docs/OVERLAY.md) -->
+    <string name="state_operating">正在操作</string>
+    <string name="state_paused">已暂停 · 点展开可继续/结束</string>
+    <string name="paused_user_touch">检测到你在用手机，已停手</string>
+    <string name="state_need_user">等你确认</string>
+    <string name="state_done">完成 · 结果已回 Muse</string>
+    <string name="state_error">连接中断，已自动停手</string>
+    <string name="state_no_token">未配置 token</string>
+    <string name="state_agent_unreachable">agent 无响应</string>
+
+    <!-- Panel -->
+    <string name="panel_title_fallback">当前任务</string>
+    <string name="panel_no_steps">暂无步骤记录</string>
+    <string name="btn_resume">继续</string>
+    <string name="btn_stop">结束任务</string>
+    <string name="btn_collapse">收起</string>
+    <string name="hint_no_token_resume">未配置 token，无法继续；可先结束或在设置页保存 token</string>
+    <string name="hint_no_token_stop">未配置 token，已退化为暂停；保存 token 后可结束任务</string>
+
+    <!-- NEED_USER: payment. There is deliberately no "confirm payment"
+         string anywhere in this app. -->
+    <string name="need_payment_title">已到付款页</string>
+    <string name="need_payment_body">订单已备好，最后一步请你付</string>
+    <string name="need_payment_primary">我来付款</string>
+
+    <!-- NEED_USER: captcha -->
+    <string name="need_captcha_title">需要验证码</string>
+    <string name="need_captcha_body">已暂停，输入后点继续</string>
+    <string name="need_captcha_primary">我已输入，继续</string>
+
+    <!-- NEED_USER: choice -->
+    <string name="need_choice_title">需要你选</string>
+    <string name="need_choice_primary">去选择</string>
+
+    <string name="btn_cancel_task">取消任务</string>
+</resources>

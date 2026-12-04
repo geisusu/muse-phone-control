@@ -1,0 +1,12 @@
+.env
+*.key
+id_*
+*.pem
+authorized_keys
+known_hosts
+screenshots/
+logs/
+__pycache__/
+*.muse-github-snapshot-sync.json
+local.properties
+*/local.properties

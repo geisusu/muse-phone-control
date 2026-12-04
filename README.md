@@ -1,0 +1,78 @@
+# muse-phone-control
+
+**让 AI Agent 不止给建议，还能替你在自己的设备上动手办事。**
+
+muse-phone-control 是一个让 Muse 操控用户自有设备的 Skill + 安装器，解决的是
+Agent 碰不到设备这层壁垒：订外卖、订机票、买东西这些事都在手机 App 里，光聊天办不成。
+主线是已 root 安卓手机——手机主动开反向 SSH 隧道到云服务器，Agent 经隧道用 adb、
+Intent 深链和手机本地 agent 操作，代码级优先，视觉识别只作有条件兜底；平板是无 root
+第二终端（能力受限）；Windows 电脑走 Tailscale + SSH 与桌面 agent（模板，未完成真机
+验证）。仓库根目录即 SKILL.md，配一键安装器（体检→配置→部署→自检）。装好后你一句话
+交代任务，Agent 全程操作，只在付款、验证码、方案选择三处停下来问你（默认 Ask 模式）。
+愿景一句：像豆包「小豆」那样，一句话把事办了。手机端已真机实测打通；悬浮伴侣 App 未验证。
+
+> muse-phone-control is a Skill + installer that lets Muse operate your own devices.
+> A rooted Android phone opens a reverse SSH tunnel to your cloud server; Muse acts via
+> adb, Intent deep links and a local agent — code-level actions first, visual recognition
+> only as a conditional fallback. An unrooted tablet works as a limited second endpoint;
+> Windows support (Tailscale + SSH plus a desktop agent) is templated, not yet verified
+> end-to-end. The repo root is the SKILL.md, with a one-click installer. In default Ask
+> mode the agent stops only for final payment, verification codes, and option selection.
+> The phone flow is tested on a real device.
+
+## 它是怎么工作的
+
+```
+[AI Agent] --ssh--> [云服务器 127.0.0.1:2222] ==反向SSH隧道==> [手机 adb 5555]
+                          |                                        |
+                          +-- adb 命令 / Intent / agent HTTP ------+
+手机本地: KSU service.d 开机拉起 root runner -> chroot 进 proot Ubuntu 跑隧道 ssh (被杀自愈)
+         低延迟 agent: Python HTTP 127.0.0.1:18080  /ping /input /shot (token 认证, 动作白名单)
+```
+
+操控优先级（定版）：**Intent 深链 > adb 命令 > agent /input > 截图确认**。截图只作状态读不到时的兜底验证。
+深链怎么来：从 APK 静态提取 Manifest 入口、dex 路由与控件 id，按开放程度给 App 分级，每条实发验证后才入库——全流程见 `docs/INTENT_OPTIMIZATION.md`。
+
+## 前期需要准备什么
+
+硬性门槛（缺一不可）：
+1. **一台已 root 的安卓手机**：Bootloader 已解锁，root 方案为 KernelSU（本方案的开机自启靠 KSU 的 `service.d`）。Magisk 理论可改，未实测。
+2. **手机上装 DSH Go**（或任一带 proot Ubuntu rootfs 的终端环境）：隧道 ssh 跑在它的 rootfs 里。
+3. **一台有公网 IP 的云服务器**（最低配即可，1 核 1G 足够）：装 OpenSSH server，用作隧道落点和 Agent 的操作台。
+4. **一台能 ssh 到服务器的控制端**：你的电脑，或 Muse 的运行环境。
+
+软件（控制端/服务器）：`openssh`, `adb (platform-tools)`, `python3`。
+
+账号与密钥：为隧道单独建一个低权限账号 + 一对专用 ed25519 密钥（不要复用你的主力密钥）。
+
+## 小白操作流程（建议照这个顺序，一步一验）
+
+第 0 步 安全须知：先读 `docs/security.md`。全程 adb 只绑 `127.0.0.1`，绝不暴露公网。
+
+第 1 步 填配置：复制 `.env.example` 为 `.env`，填服务器地址、隧道账号、端口（示例值照抄即可）。
+
+第 2 步 服务器端：在服务器上运行 `server/setup-sshd.sh`（建隧道账号、写入 sshd 模板：禁 shell、仅允许反向转发、`ClientAliveInterval 30 / ClientAliveCountMax 2` 回收僵尸会话），把手机的隧道公钥放进该账号的 `authorized_keys`。
+
+第 3 步 手机端：把 `android/` 拷到手机，按 `scripts/install.sh` 的提示把 `service.d` 脚本和 runner 放到 KSU 目录、设置权限，重启手机。
+
+第 4 步 验隧道：服务器上执行 `scripts/doctor.sh`。看到 `adb devices` 里出现设备、agent `/ping` 返回 ok，即隧道通。
+
+第 5 步 第一次操控：在服务器上跑 `scripts/host/adb.sh shell am start -a android.intent.action.VIEW -d "about:blank"` 类似的无害 Intent，或 `scripts/host/agent.sh shot` 截一张图回传确认。
+
+第 6 步 交给 Agent：把本仓库装成 Skill（根目录即 `SKILL.md`），之后对 Agent 说「检查手机连接」「打开某 App」「截图看看」即可，它会按 SKILL.md 的流程调用 `scripts/` 下的脚本。高风险动作（root、发送、删除）它必须先问你。
+
+排障先看 `docs/troubleshooting.md`（含实测踩过的坑：chroot 环境、adb 别名冲突、僵尸会话占端口）。
+
+## 目录
+
+- `SKILL.md` — Agent 入口：能力、前置条件、调用顺序、安全护栏
+- `scripts/` — 安装/卸载/体检 + 宿主机与设备端脚本
+- `android/` — 手机端载荷：KSU service.d、root runner、本地 agent
+- `server/` — 服务器 sshd 模板与安装脚本
+- `config/` — 策略示例（Intent/命令白名单）
+- `examples/` — 已验证形态的 Intent 模板（占位包名）
+- `docs/` — 快速上手（`docs/QUICKSTART.md`）、架构、安全、排障、Intent 深链优化（`docs/INTENT_OPTIMIZATION.md`）、延迟账本（`docs/LATENCY.md`）
+- `tests/` — 无设备冒烟测试
+
+## License
+MIT

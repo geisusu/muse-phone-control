@@ -1,0 +1,7 @@
+{
+  "note": "Templates with placeholder packages. Verify each on your own device before adding to the whitelist.",
+  "examples": [
+    {"name": "open app main", "cmd": "am start -a android.intent.action.MAIN -n com.example.app/.MainActivity"},
+    {"name": "view url", "cmd": "am start -a android.intent.action.VIEW -d https://example.com"}
+  ]
+}

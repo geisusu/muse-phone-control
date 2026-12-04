@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Floating capsule, full pill shape.
+     The background is set at runtime (OverlayService): a dark translucent
+     "frosted glass" GradientDrawable, corner radius = half height,
+     1dp translucent-white stroke, fill cross-faded between state tints.
+     WindowManager overlays cannot do a real backdrop blur; the
+     translucent dark fill + stroke is the documented approximation.
+     Hierarchy: only ONE focal point — the state dot + bold primary line.
+     The secondary line (steps / elapsed) is deliberately small and
+     light-gray. No icons besides the state dot.
+     Height is 48dp so the tap-to-pause hit area never drops below 44dp. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/capsule_root"
+    android:layout_width="wrap_content"
+    android:layout_height="48dp"
+    android:gravity="center_vertical"
+    android:minHeight="48dp"
+    android:orientation="horizontal"
+    android:paddingStart="14dp"
+    android:paddingEnd="16dp">
+
+    <View
+        android:id="@+id/capsule_dot"
+        android:layout_width="11dp"
+        android:layout_height="11dp" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="9dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/capsule_line1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/capsule_line2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:textColor="#B3FFFFFF"
+            android:textSize="11sp" />
+
+    </LinearLayout>
+
+</LinearLayout>

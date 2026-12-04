@@ -1,0 +1,195 @@
+{
+  "agent_actions": [
+    "ping",
+    "input_key",
+    "input_tap",
+    "input_swipe",
+    "shot"
+  ],
+  "allowed_packages": [
+    "com.example.app"
+  ],
+  "intent_whitelist": [
+    "android.intent.action.VIEW",
+    "android.intent.action.MAIN"
+  ],
+  "models": {
+    "_comment": "Multi-model routing per docs/API_INTEGRATION.md. Replace provider placeholders with your own connectors; keys live in your vault, never in this file. No balances, quotas or expiry dates here - keep those in your private ledger.",
+    "planning": {
+      "primary": {
+        "provider": "your-provider",
+        "model": "deepseek-v4-pro",
+        "billing": "free_first"
+      },
+      "fallback": {
+        "provider": "your-provider",
+        "model": "deepseek-pro",
+        "billing": "paid"
+      },
+      "review": {
+        "primary": {
+          "provider": "your-provider",
+          "model": "step-5",
+          "billing": "free_first"
+        },
+        "final": {
+          "provider": "your-provider",
+          "model": "step-5",
+          "billing": "paid"
+        }
+      }
+    },
+    "vision_grounding": {
+      "primary": {
+        "provider": "your-provider",
+        "model": "qwen-vl",
+        "billing": "free_first"
+      },
+      "review": {
+        "provider": "your-provider",
+        "model": "doubao-vision",
+        "billing": "paid"
+      },
+      "fast": {
+        "provider": "your-provider",
+        "model": "gemini-3.1-flash-lite",
+        "billing": "free_first"
+      },
+      "failover_after_consecutive_failures": 2
+    },
+    "ocr_semantics": {
+      "primary": {
+        "provider": "your-provider",
+        "model": "doubao",
+        "billing": "paid"
+      },
+      "fallback": {
+        "provider": "your-provider",
+        "model": "qwen",
+        "billing": "free_first"
+      },
+      "ark_stop_at_quota_fraction": 0.8
+    },
+    "code_generation": {
+      "primary": {
+        "provider": "your-provider",
+        "model": "minimax-m4",
+        "billing": "paid",
+        "max_output_chunk": "small_steps_only"
+      },
+      "review": {
+        "provider": "your-provider",
+        "model": "deepseek-pro",
+        "billing": "paid"
+      }
+    },
+    "light_tasks": {
+      "order": [
+        {
+          "provider": "your-provider",
+          "model": "qwen",
+          "billing": "free_first"
+        },
+        {
+          "provider": "your-provider",
+          "model": "doubao-lite",
+          "billing": "paid"
+        },
+        {
+          "provider": "your-provider",
+          "model": "agnes-3.0-flash",
+          "billing": "free_first"
+        },
+        {
+          "provider": "your-provider",
+          "model": "gemini-3.1-flash-lite",
+          "billing": "free_first"
+        }
+      ]
+    },
+    "speech_transcription": {
+      "primary": {
+        "provider": "volcengine-asr",
+        "model": "doubao-streaming-asr-2.0",
+        "billing": "free_first",
+        "free_hours_total": 20,
+        "warn_when_free_hours_low": true
+      }
+    },
+    "retrieval": {
+      "search": {
+        "provider": "your-provider",
+        "billing": "paid"
+      },
+      "scrape": {
+        "provider": "your-provider",
+        "billing": "paid"
+      },
+      "scrape_fallback": {
+        "provider": "your-provider",
+        "billing": "paid"
+      }
+    },
+    "preprocessing": {
+      "primary": {
+        "provider": "your-provider",
+        "billing": "free_first"
+      }
+    },
+    "tiebreakers": [
+      {
+        "provider": "your-provider",
+        "model": "glm-5.3",
+        "billing": "paid"
+      },
+      {
+        "provider": "your-provider",
+        "model": "nemotron",
+        "billing": "free_first"
+      },
+      {
+        "provider": "your-provider",
+        "model": "tokenhub-others",
+        "billing": "free_first"
+      }
+    ],
+    "disabled": [
+      {
+        "provider": "your-provider",
+        "reason": "free tier unavailable for project (403); do not route"
+      }
+    ]
+  },
+  "overlay": {
+    "auto_pause_on_user_touch": true,
+    "heartbeat_interval_seconds": 5,
+    "heartbeat_timeout_seconds": 15,
+    "touch_listen_enabled": true
+  },
+  "require_confirm": [
+    "send_message",
+    "delete",
+    "install",
+    "payment"
+  ],
+  "vision": {
+    "allowed_packages": [
+      "com.example.app"
+    ],
+    "denied_packages": [
+      "com.example.bank",
+      "com.example.wallet",
+      "com.example.passwordmanager"
+    ],
+    "enabled": false,
+    "max_rounds_per_task": 10,
+    "min_confidence": 0.7,
+    "models": {
+      "failover_after_consecutive_failures": 2,
+      "fast": "gemini-flash-lite",
+      "primary": "dashscope-qwen-vl",
+      "review": "volcengine-ark-doubao-vision"
+    },
+    "promote_after_verified_hits": 3
+  }
+}

@@ -1,0 +1,8 @@
+# Tunnel account hardening: reap dead sessions in ~60s, forwarding only.
+Match User phonetunnel
+    ClientAliveInterval 30
+    ClientAliveCountMax 2
+    AllowTcpForwarding remote
+    PermitTunnel no
+    X11Forwarding no
+    AllowAgentForwarding no
