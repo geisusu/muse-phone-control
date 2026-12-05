@@ -1,6 +1,6 @@
 ---
 name: muse-phone-control
-description: Control your own rooted Android phone from an AI agent via a reverse SSH tunnel + adb/Intent/agent HTTP. Code-level control first, screenshots only as fallback.
+description: Control your own Android phone / tablet and Windows PC from an AI agent via a reverse SSH tunnel + adb/Intent/agent HTTP. Code-level control first, with a gated vision layer as fallback execution — never on payment, verification-code or banking surfaces.
 ---
 
 # muse-phone-control Skill
@@ -45,6 +45,10 @@ installation is complete; do not declare success before that.
   no mouse). Route B desktop agent in the interactive session = mouse and
   keyboard via loopback+token (pc/). Read docs/COMPUTER_CONTROL.md.
   MuseLink is a separate unverified route - do not use until the user asks.
+  PC security defaults (docs/security.md): SSH key-only, password login off;
+  the desktop agent is reached only via loopback+token through SSH -L /
+  Tailscale — never port-forward it publicly; Tailscale auth keys expire in
+  ~6 months — re-authorize and audit the device list.
 
 ## Operating rules
 1. Always run `scripts/doctor.sh` first. If tunnel or agent is down, report
@@ -60,6 +64,24 @@ installation is complete; do not declare success before that.
    Deep links come from static APK extraction, graded per app and verified
    by a test launch before use — see docs/INTENT_OPTIMIZATION.md. Never use
    an unverified deep link for a consequential action.
+   Deep-link status lives in each app's intents.md + TEST_LOG.md: class A
+   (Manifest-declared: Xianyu / Taobao / Telegram, test-launched and
+   verified) vs class B (closed: Pinduoduo / Douyin — use the UI-tree /
+   vision fallback ladder). Extracted ≠ verified: the Meituan / Meituan
+   Waimai packs are extracted but pending live test; treat any untested
+   link as an unverified path, banned for consequential actions.
+   **Vision-layer prohibitions and discipline (docs/VISION_LAYER.md):**
+   (1) a screenshot-blocked page (FLAG_SECURE black/empty) means stop —
+   never work around it; (2) banking / wallet / password-manager apps are
+   banned from the vision layer entirely (denied_packages); a user-named
+   exception still stores no screenshots; (3) one screenshot may plan at
+   most 6–8 steps, and any sequence containing a commit action must be cut
+   before the commit; (4) after execution, verify in three states —
+   verified / uncertain / stale: uncertain forbids blind re-sends, stale
+   means pause and hand over immediately; (5) in Ask mode, announce before
+   the first switch to vision — never switch silently; (6) key fields
+   (amount, quantity, recipient) must be OCR-read back character by
+   character.
 3. Only call the whitelisted wrappers in `scripts/host/` (adb.sh, intent.sh,
    agent.sh, seq.sh). Never assemble arbitrary root shell commands.
    For any multi-step task, prefer ONE seq.sh call (steps execute locally
@@ -67,6 +89,15 @@ installation is complete; do not declare success before that.
    Before acting on the phone, check the foreground package: if the user
    is actively using another app, abort and report instead of fighting
    them for the screen.
+3b. **Playbooks first**: before improvising a flow, check docs/PLAYBOOKS.md
+   and docs/REQUIREMENTS.md for an existing script. /seq hard rules:
+   Chinese JSON must use ensure_ascii=False; check the foreground package
+   before AND after the run; grab the UI tree only at head and tail, using
+   cached coordinates from the device profile in between; check the pause
+   flag before every step. The three P0 scenario playbooks (food delivery /
+   shopping / ticket booking — stop at the payment-confirmation page) and
+   wx_send2 exist but are **not yet live-verified**: until one has passed a
+   real-device run, treat it as an unverified path.
 4. Confirm with the user before: sending messages, deleting anything,
    installing apps, changing system settings, or any payment-related screen.
 5. Overlay capsule (see docs/OVERLAY.md): every phone task must light the
@@ -76,8 +107,21 @@ installation is complete; do not declare success before that.
    (`POST /task/need-user`, which pauses the agent and shows the capsule
    card) — never only announced in chat. If the user taps pause or touches
    the screen, the task stays paused until the user resumes it.
+   If the capsule receives no agent heartbeat for 15 seconds (tunnel down /
+   server dead), the phone-side agent auto-pauses and the capsule shows
+   "connection lost, auto-stopped" — loss of link means stop. Capsule state
+   comes from the phone-local agent, not the tunnel; after reconnecting,
+   check /state and the capsule before resuming.
 6. Never print secrets: no server IP, keys, tokens, or device serials in chat
    or logs. Refer to `.env` variable names instead.
+
+## Model division (docs/API_INTEGRATION.md)
+Every task is divided, never single-model by default: planning primary +
+independent second review; code models get long tasks in small steps; free
+quotas run bulk work first. The vision primary must be locked by a
+10-real-screenshot grounding test before use — that test is not done yet,
+so until it is, the vision layer is read-only (locate / report), no vision
+execution.
 
 ## Dual mode (v3, borrowed from Mika's Ask/Autonomous)
 - **Ask (default)**: act autonomously except stop and ask at exactly three
@@ -94,3 +138,12 @@ installation is complete; do not declare success before that.
 - Screenshot: `scripts/host/agent.sh shot`
 - Tap/swipe/key: `scripts/host/agent.sh input ...` (see agent.sh help)
 - Open app/activity: `scripts/host/intent.sh "<intent-uri>"` (whitelist in config/policy.example.json)
+- Chinese text input goes through the agent's ADBKeyboard broadcast route;
+  any sequence using it must switch back to the user's original IME at the
+  end and verify the switch — never leave the IME changed.
+
+## Entry points status
+The MCP server entry (wrapping doctor / status / Intent / agent actions as
+MCP tools) is **not implemented yet** — see docs/REQUIREMENTS.md and
+docs/MIKA_FUSION.md. The current entry points are this Skill plus the
+scripts; register the MCP entry here once it is implemented.
